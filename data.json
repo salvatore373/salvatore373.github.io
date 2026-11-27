@@ -4,7 +4,7 @@
     "title": "PhD Student at La Sapienza University of Rome",
     "photo": "photo.jpg",
     "_comment_bio": "Short bio about yourself. You can use <a href=\"https://example.com\">HTML links</a> and <strong>bold text</strong>.",
-    "bio": "Hi! I am a first-year <strong>PhD student</strong> in Artificial Intelligence at Sapienza University of Rome, working under the guidance of Giovanni Trappolini, and a member of the <a href=\"https://rstless.it/\">RSTLess</a> research group.</br>My research interests are <strong>Natural Lanugage Processing</strong> and <strong>Agentic AI</strong>.</br>The aim of my research is to investigate agent behavior under these <strong>real-world constraints</strong> and design optimized, <strong>agent-centric environments</strong> that fully leverage their capabilities.",
+    "bio": "Hi! I am <strong>Salvatore Michele Rago</strong>, a first-year <strong>PhD student</strong> in Artificial Intelligence at Sapienza University of Rome, working under the guidance of Giovanni Trappolini, and a member of the <a href=\"https://rstless.it/\">RSTLess</a> research group.<br>My research interests are <strong>Natural Language Processing</strong> and <strong>Agentic AI</strong>.<br>The aim of my research is to investigate agent behavior under <strong>real-world constraints</strong> and design optimized, <strong>agent-centric environments</strong> that fully leverage their capabilities.",
     "links": [
       {
         "label": "Email",

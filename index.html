@@ -3,7 +3,44 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Salvatore Michele Rago — PhD student in AI</title>
+<title>Salvatore Michele Rago — PhD Student in AI</title>
+<meta name="description" content="Salvatore Michele Rago is an AI PhD student at Sapienza University of Rome. His research focuses on Natural Language Processing and Agentic AI.">
+<meta name="author" content="Salvatore Michele Rago">
+<link rel="canonical" href="https://salvatore373.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://salvatore373.github.io/">
+<meta property="og:title" content="Salvatore Michele Rago — PhD Student in AI at Sapienza">
+<meta property="og:description" content="Salvatore Michele Rago is an AI PhD student at Sapienza University of Rome. His research focuses on Natural Language Processing and Agentic AI.">
+<meta property="og:image" content="https://salvatore373.github.io/photo.jpg">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Salvatore Michele Rago",
+  "alternateName": "Salvatore Rago",
+  "url": "https://salvatore373.github.io/",
+  "image": "https://salvatore373.github.io/photo.jpg",
+  "jobTitle": "PhD Student in Artificial Intelligence",
+  "affiliation": {
+    "@type": "CollegeOrUniversity",
+    "name": "Sapienza University of Rome"
+  },
+  "memberOf": {
+    "@type": "ResearchOrganization",
+    "name": "RSTLess",
+    "url": "https://rstless.it/"
+  },
+  "knowsAbout": [
+    "Artificial Intelligence",
+    "Natural Language Processing",
+    "Agentic AI"
+  ],
+  "sameAs": [
+    "https://github.com/salvatore373",
+    "https://www.linkedin.com/in/salvatore-michele-rago-8975601b8/"
+  ]
+}
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -359,12 +396,16 @@
 
 <section class="hero" id="about">
   <div class="hero-inner">
-    <img class="hero-photo" id="heroPhoto" src="" alt="">
+    <img class="hero-photo" id="heroPhoto" src="photo.jpg" alt="Salvatore Michele Rago">
     <div>
-      <h1 id="heroName"></h1>
-      <div class="subtitle" id="heroTitle"></div>
-      <p id="heroBio"></p>
-      <div class="hero-links" id="heroLinks"></div>
+      <h1 id="heroName">Salvatore Michele Rago</h1>
+      <div class="subtitle" id="heroTitle">PhD Student at La Sapienza University of Rome</div>
+      <p id="heroBio">Hi! I am <strong>Salvatore Michele Rago</strong>, a first-year <strong>PhD student</strong> in Artificial Intelligence at Sapienza University of Rome, working under the guidance of Giovanni Trappolini, and a member of the <a href="https://rstless.it/">RSTLess</a> research group.<br>My research interests are <strong>Natural Language Processing</strong> and <strong>Agentic AI</strong>.<br>The aim of my research is to investigate agent behavior under <strong>real-world constraints</strong> and design optimized, <strong>agent-centric environments</strong> that fully leverage their capabilities.</p>
+      <div class="hero-links" id="heroLinks">
+        <a href="mailto:salvatorerago373@gmail.com">Email</a>
+        <a href="https://github.com/salvatore373" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://www.linkedin.com/in/salvatore-michele-rago-8975601b8/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      </div>
     </div>
   </div>
 </section>
@@ -440,9 +481,11 @@
     document.getElementById('heroTitle').textContent = p.title;
     document.getElementById('heroBio').innerHTML = p.bio; // bio may contain <a> tags
     document.getElementById('heroLinks').innerHTML = p.links
-      .map(l => `<a href="${escapeHtml(l.url)}" ${l.url.startsWith('http') ? 'target="_blank"' : ''}>${escapeHtml(l.label)}</a>`)
+      .map(l => `<a href="${escapeHtml(l.url)}" ${l.url.startsWith('http') ? 'target="_blank" rel="noopener noreferrer"' : ''}>${escapeHtml(l.label)}</a>`)
       .join('');
-    document.title = `${p.name} — ${p.title.split('·')[0].trim()}`;
+    if (!document.title) {
+      document.title = `${p.name} — ${p.title.split('·')[0].trim()}`;
+    }
   }
 
   function renderNews(items) {
