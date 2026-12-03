@@ -310,6 +310,25 @@
     line-height: 1.5;
   }
 
+  /* Interactive Animation Slots */
+  .post-interactive-slot {
+    margin: 36px 0;
+  }
+  .post-interactive-loading,
+  .post-interactive-error {
+    padding: 28px 20px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: var(--bg-card);
+    text-align: center;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    color: var(--text-muted);
+  }
+  .post-interactive-error {
+    color: #dc2626;
+  }
+
   /* Blockquote / Callout */
   .post-quote {
     margin: 32px 0;
@@ -522,12 +541,17 @@
     return `<figure class="post-figure">${mediaHtml}${captionHtml}</figure>`;
   }
 
-  // Render corpus elements (sections, paragraphs, lists, interleaved figures)
-  function renderCorpus(corpus) {
+  // Render corpus elements (sections, paragraphs, lists, interleaved figures, interactive blocks)
+  function renderCorpus(corpus, interactiveBlocks = []) {
     if (!corpus || !Array.isArray(corpus)) return '';
     return corpus.map(item => {
       if (typeof item === 'string') {
         return `<p>${item}</p>`;
+      }
+      if (item.type === 'interactive' || item.type === 'animation') {
+        const idx = interactiveBlocks.length;
+        interactiveBlocks.push(item);
+        return `<div class="post-interactive-slot" data-interactive-index="${idx}"><div class="post-interactive-loading">Loading interactive demo…</div></div>`;
       }
       if (item.type === 'heading' || item.type === 'section' || item.heading || (item.title && !item.content)) {
         const text = item.text || item.title || item.heading;
@@ -553,6 +577,25 @@
       }
       return '';
     }).join('');
+  }
+
+  // Mount interactive animation blocks inside the rendered post
+  async function mountInteractiveBlocks(interactiveBlocks) {
+    if (!interactiveBlocks || interactiveBlocks.length === 0) return;
+    try {
+      const { mountInteractiveBlock } = await import('./animations/registry.js');
+      await Promise.all(
+        interactiveBlocks.map((config, idx) => {
+          const slotEl = document.querySelector(`[data-interactive-index="${idx}"]`);
+          return mountInteractiveBlock(slotEl, config);
+        })
+      );
+    } catch (err) {
+      console.error('Failed to load interactive animation registry:', err);
+      document.querySelectorAll('.post-interactive-slot').forEach(slot => {
+        slot.innerHTML = '<div class="post-interactive-error">Failed to load interactive animation.</div>';
+      });
+    }
   }
 
   // Render complete post
@@ -618,6 +661,9 @@
       `;
     }
 
+    const interactiveBlocks = [];
+    const corpusHtml = renderCorpus(post.corpus, interactiveBlocks);
+
     // Assemble Post View
     document.getElementById('postContent').innerHTML = `
       <header class="post-header">
@@ -634,7 +680,7 @@
       </header>
 
       <div class="post-corpus">
-        ${renderCorpus(post.corpus)}
+        ${corpusHtml}
         ${bibtexHtml}
       </div>
 
@@ -645,6 +691,8 @@
         </a>
       </nav>
     `;
+
+    mountInteractiveBlocks(interactiveBlocks);
 
     // BibTeX copy button handler
     const copyBtn = document.getElementById('copyBibtexBtn');

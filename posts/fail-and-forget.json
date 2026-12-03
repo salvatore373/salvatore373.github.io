@@ -44,6 +44,12 @@
       "text": "Instead of accumulating complete interaction histories, our proposed Fail&Forget framework distills the underlying lesson learned into an atomic constraint, then prunes the detailed failure tokens from the active context."
     },
     {
+      "type": "interactive",
+      "animation": "fail-and-forget",
+      "dataUrl": "animations/fail-and-forget-data.json",
+      "caption": "Interactive walkthrough: choose whether each of the 4 agent steps is useful or useless to see Stage 1 classification, animated pruning of useless steps, and next-step prefill injection across all 16 possible paths."
+    },
+    {
       "type": "heading",
       "level": 2,
       "text": "Key Advantages"
