@@ -49,6 +49,12 @@
       "text": "We categorize execution errors into three tiers: syntactic validation errors, semantic parameter mismatches, and environment state exceptions. When errors provide structured diagnostic traces, modern LLM reasoning engines demonstrate remarkable resilience."
     },
     {
+      "type": "interactive",
+      "animation": "when-tool-failures-help",
+      "dataUrl": "animations/when-tool-failures-help-data.json",
+      "caption": "Interactive simulation: explore how an agent starting on a flawed path stays stuck under sound tool calls, treats a single tool failure (<= K) as a checkpoint to look back, revise its plan, and switch to the right path, or derails when errors exceed K = 1."
+    },
+    {
       "type": "heading",
       "level": 2,
       "text": "Empirical Observations"

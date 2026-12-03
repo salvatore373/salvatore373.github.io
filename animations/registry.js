@@ -9,6 +9,10 @@ const ANIMATIONS = {
   'fail-and-forget': {
     css: 'animations/fail-and-forget.css',
     load: () => import('./fail-and-forget.js').then((mod) => mod.mountFailAndForget)
+  },
+  'when-tool-failures-help': {
+    css: 'animations/when-tool-failures-help.css',
+    load: () => import('./when-tool-failures-help.js').then((mod) => mod.mountWhenToolFailuresHelp)
   }
 };
 
